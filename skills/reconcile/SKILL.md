@@ -85,13 +85,13 @@ For each unresolved item, ask the user:
 - **For wrong-amount entries**: which is correct — journal or CSV? Usually the CSV is authoritative.
 - **For wrong-account entries**: confirm which payment source actually paid it.
 
-Important — many users pay via **instant peer transfers** (e.g., InstaPay in Egypt, Zelle in the US, UPI in India, Pix in Brazil). These typically carry a small fixed fee per transfer (varies by region — for example, InstaPay charges a flat 0.5 EGP per transfer; others differ or are free). The fee shows up as a separate line on the statement. Pattern:
+Important — many users pay via **instant peer transfers** (e.g., Zelle in the US, UPI in India, Pix in Brazil, InstaPay in Egypt). These typically carry a small fixed fee per transfer that varies by region. Match it as a separate fee posting. The fee shows up as a separate line on the statement. Pattern:
 
-```
-2026-04-21 Doctor visit | instant transfer
-    Expenses:health:doctor                   USD         90.00
-    Expenses:bank:fees                       USD          0.50
-    Assets:bank:<name>
+```journal
+2024-04-21 Doctor visit | spouse | instant transfer
+    Expenses:health:doctor                   USD     90.00
+    Expenses:bank:fees                       USD      0.50
+    Assets:bank:<account>
 ```
 
 So a -90.50 line in the CSV = 90 expense + 0.50 fee. Always reconcile the small fees — they are easy to miss.
@@ -128,7 +128,9 @@ hledger -f main.journal bal Assets:cash Assets:bank:<name> Liabilities:credit-ca
 
 If any account is still off, loop back to Step 4 with the remaining gap.
 
-Cash often won't reconcile perfectly because the user can't always recall every small purchase. Bank and credit card accounts MUST reconcile exactly to the cent/piastre — those are bank statements and any difference is a real error.
+Cash often won't reconcile perfectly because the user can't always recall every small purchase. Bank and credit card accounts MUST reconcile exactly to the cent (or your currency's smallest unit) — those are bank statements and any difference is a real error.
+
+If your bank CSV doesn't include a running balance (common for credit cards), reconcile by summing the period's transactions and matching to the statement's "total amount due" — the running-balance verification only applies to accounts with that column.
 
 ## Step 7 — Save the reconciliation report
 
@@ -157,7 +159,7 @@ Bank and credit card now match statements exactly.
 - **Small instant-transfer fees**: easy to miss. Two -90.50 transfers are not two doctor visits at 90 — they are 90 + 0.50 fee each.
 - **Date mismatches**: credit card transactions often post 1-3 days after the actual purchase. Match on amount + ±3 day window.
 - **Combined entries**: user may lump FX fees, tips, parking into a single transaction. CSV splits them. Both views are valid — match by amount.
-- **Direction confusion**: CSVs show account-perspective. -90 to a payee means 90 LEAVING the account (an outflow). +2000 "Internet Transfer To Own AC" means 2000 ARRIVING from another own account.
+- **Direction confusion**: CSVs show account-perspective. -90 to a payee means 90 LEAVING the account (an outflow). +2000 "Transfer to savings" (or whatever your bank labels internal transfers) means 2000 ARRIVING from another own account.
 - **Already-recorded items**: don't re-add. Always check the journal first before proposing a new entry.
 - **Non-standard CSV columns**: don't assume — auto-detect and ask if the layout differs from the typical `Date, Description, Amount, Balance` format.
 
