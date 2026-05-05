@@ -1,0 +1,8 @@
+{
+  "name": "hledger-toolkit",
+  "version": "0.1.0",
+  "description": "Claude Code skills for hledger users — bank reconciliation, monthly close, and budget review for plain-text accounting.",
+  "author": "Mohamed Abo ElNaga",
+  "homepage": "https://github.com/aboelnaga/claude-hledger-toolkit",
+  "license": "MIT"
+}

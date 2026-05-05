@@ -1,0 +1,15 @@
+{
+  "name": "claude-hledger-toolkit",
+  "owner": {
+    "name": "Mohamed Abo ElNaga",
+    "url": "https://github.com/aboelnaga"
+  },
+  "plugins": [
+    {
+      "name": "hledger-toolkit",
+      "source": "./",
+      "description": "Claude Code skills for hledger users",
+      "version": "0.1.0"
+    }
+  ]
+}
