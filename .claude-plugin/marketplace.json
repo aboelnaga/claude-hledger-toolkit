@@ -8,7 +8,7 @@
     {
       "name": "hledger-toolkit",
       "source": "./",
-      "description": "Claude Code skills for hledger users",
+      "description": "Claude Code skills for hledger users — bank reconciliation, monthly close, and budget review for plain-text accounting.",
       "version": "0.1.0"
     }
   ]
