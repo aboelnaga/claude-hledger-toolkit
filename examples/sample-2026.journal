@@ -3,9 +3,9 @@
 ; ============================================================
 
 2026-01-01 Opening balances
-    Assets:bank:checking                    USD  5,000.00
+    Assets:bank:checking                    USD    180.00
     Assets:cash                             USD    200.00
-    Liabilities:credit-card                 USD     -0.00
+    Liabilities:credit-card                 USD      0.00
     Equity:opening-balances
 
 2026-01-01 Salary | Acme Corp
