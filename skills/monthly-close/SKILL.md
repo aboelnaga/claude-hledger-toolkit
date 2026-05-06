@@ -100,11 +100,11 @@ Write to `reports/monthly-close-YYYY-MM.md`:
 # Monthly Close — YYYY-MM
 
 ## Required entries verified
-- [x] / [ ] Salary entry: <details>
-- [x] / [ ] Perks / allowance entry
-- [x] / [ ] Recurring family/household disbursement
-- [x] / [ ] Quarterly installment (if applicable)
-- [x] / [ ] Other monthly fixed entries
+- ✅ / ❌ Salary entry: <details>
+- ✅ / ❌ Perks / allowance entry
+- ✅ / ❌ Recurring family/household disbursement
+- ✅ / ❌ Quarterly installment (if applicable)
+- ✅ / ❌ Other monthly fixed entries
 
 ## Bank reconciliation
 - Bank account(s): matches / off by <currency> X
@@ -143,7 +143,7 @@ Write to `reports/monthly-close-YYYY-MM.md`:
 Ask:
 - "Next month's salary should land around <date>. Want me to add a placeholder when it arrives?"
 - "Any planned big expenses next month I should pre-record (insurance, school, travel, gifts)?"
-- "Run `/financial-advisor` for the new month's investment decision?"
+- "If `/financial-advisor` is available in your setup, run it for next month's investment decision (otherwise skip)."
 
 ## Step 8 — Commit and push
 
@@ -160,4 +160,4 @@ Close <Month YYYY> — budget vs actual + report
 - **Date convention**: salary received at end of month is often dated the 1st of the NEXT month. Don't get confused — check what the user documents in `CLAUDE.md`.
 - **`periodic.journal` vs actual**: budget reports compare actuals against the periodic rules. Keep the periodic rules honest — out-of-date budgets create misleading variance reports.
 - **Don't close prematurely**: closing before month-end means several recurring entries may still be missing. Default to closing on the 1st-2nd of the following month.
-- **Closing the year**: after the December close, use `/new-year-budget <YYYY+1>` for the new year setup.
+- **Closing the year**: when closing December, if `/new-year-budget` is available in your setup, use it for the new year setup (otherwise create the new-year journal manually per your conventions).
