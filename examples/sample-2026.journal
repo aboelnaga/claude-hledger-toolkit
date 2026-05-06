@@ -1,0 +1,38 @@
+; ============================================================
+; sample-2026.journal — fictional example data for hledger-toolkit
+; ============================================================
+
+2026-01-01 Opening balances
+    Assets:bank:checking                    USD  5,000.00
+    Assets:cash                             USD    200.00
+    Liabilities:credit-card                 USD     -0.00
+    Equity:opening-balances
+
+2026-01-01 Salary | Acme Corp
+    Assets:bank:checking                    USD  4,500.00
+    Expenses:tax:income                     USD  1,200.00
+    Income:salary                                          ; auto-balances to gross 5,700
+
+2026-01-05 Groceries | weekly
+    Expenses:family:groceries               USD    150.00
+    Liabilities:credit-card
+
+2026-01-08 Coffee | personal
+    Expenses:family:personal                USD     12.00
+    Assets:cash
+
+2026-01-10 Doctor visit | spouse
+    Expenses:health:doctor                  USD     80.00
+    Assets:bank:checking
+
+2026-01-15 Utilities | monthly
+    Expenses:housing:utilities              USD    140.00
+    Assets:bank:checking
+
+2026-01-20 Dinner out | family
+    Expenses:family:outings                 USD     65.00
+    Liabilities:credit-card
+
+2026-01-25 Mortgage payment
+    Expenses:housing:mortgage               USD  1,400.00
+    Assets:bank:checking

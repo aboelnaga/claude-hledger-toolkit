@@ -1,0 +1,13 @@
+# sample-Makefile — minimal hledger commands for the example data
+LEDGER_FILE = sample-2026.journal
+
+bal:
+	hledger -f $(LEDGER_FILE) bal
+
+reg:
+	hledger -f $(LEDGER_FILE) reg
+
+check:
+	hledger -f $(LEDGER_FILE) check
+
+.PHONY: bal reg check
