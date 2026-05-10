@@ -18,6 +18,18 @@ Designed for hledger users who already use [Claude Code](https://docs.claude.com
 /plugin install hledger-toolkit
 ```
 
+## Alternative: copy skills (no plugin install)
+
+If you can't install plugins (e.g., on Claude Code mobile app, restricted environments) or prefer skills checked into your repo:
+
+```sh
+git clone https://github.com/aboelnaga/claude-hledger-toolkit
+cp -r claude-hledger-toolkit/skills/reconcile your-project/.claude/skills/
+cp -r claude-hledger-toolkit/skills/monthly-close your-project/.claude/skills/
+```
+
+Skills will then be available as `/reconcile` and `/monthly-close` directly (no plugin namespace prefix). Update by re-cloning and re-copying when you want a new version.
+
 ## 5-minute walkthrough
 
 ```sh
